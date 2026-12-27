@@ -23,7 +23,8 @@ if (!version) {
   process.exit(1);
 }
 
-const url = `https://downloads.openwrt.org/releases/${version}/targets/`;
+const host = process.env.FIRMWARE === "immortalwrt" ? "downloads.immortalwrt.org" : "downloads.openwrt.org";
+const url = `https://${host}/releases/${version}/targets/`;
 
 async function fetchHTML(url) {
   try {
